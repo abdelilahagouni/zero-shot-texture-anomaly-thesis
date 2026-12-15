@@ -20,7 +20,7 @@ Aota et~al.~\cite{aota2023zeroshot} showed that texture anomalies can be
 detected without any normal training images. Their method uses all patches
 of the test image as the gallery and scores each patch by its mean distance
 to its $K$ nearest neighbours ($K=400$ of 1{,}600 patches), using
-WideResNet-50 features at $320\times320$ pixels. The method assumes that
+WideResNet-50 features~\cite{zagoruyko2016wide} at $320\times320$ pixels. The method assumes that
 normal regions form the majority of the image, and it is insensitive to the
 orientation mismatch between training and test images that hurts many-shot
 methods. FCA~\cite{ardelean2024highfidelity} replaces the nearest-neighbour
@@ -30,11 +30,17 @@ large reduction in localisation error on the MVTec AD textures; its
 supplementary material notes failures when the anomaly covers the majority
 of the image. Global-regularized neighborhood regression
 (GRNR)~\cite{yao2025grnr} reconstructs each query from its neighbourhood with
-a global normality prior, and NLPA-AD~\cite{zhang2025nlpa} propagates normal
-labels across the texture while stopping propagation at likely anomalous
-points. INP-Former~\cite{luo2025inp} learns to extract normal prototypes from
-the test image itself, but it requires training. All of these methods take
-their reference from the test image and report averages over all defects.
+a global normality prior, and NLPA-AD~\cite{zhang2025nlpa} propagates normal labels across the texture
+while stopping propagation at likely anomalous points; its authors report
+that removing large anomalous areas makes the reference purer, and that with
+large repetitive anomalies normal labels still propagate into the anomaly. INP-Former~\cite{luo2025inp} learns to extract normal prototypes from the
+test image itself, but it requires training; it rests on the premise that
+anomalies are mostly local, and it notes that an anomaly can itself be taken
+as a normal prototype. All of these methods take their reference from the test image and report
+averages over all defects. Vision--language models offer a different
+zero-shot route: WinCLIP~\cite{jeong2023winclip} scores image windows with
+CLIP against text prompts that describe normal and anomalous states. We
+study purely visual references.
 
 \subsection{Few-shot memory banks}
 PatchCore~\cite{roth2022patchcore} introduced a memory bank of nominal patch
@@ -61,7 +67,11 @@ once, which differs from the single-image setting studied here.
 \subsection{Defect size and contamination}
 Defect size has received little direct attention. Lehr
 et~al.~\cite{lehr2024limitations} grow a defect pattern in steps and
-measure the smallest reliably detected size for one method. The
+measure the smallest reliably detected size for one method.
+Cao et al.~\cite{cao2026multilevel} find that the image-level scores of
+trained detectors such as PatchCore are biased towards anomalies with larger
+areas. Neither study compares how the reference of training-free methods
+behaves as defects grow. The
 contamination studied for few-shot detectors concerns defective images in
 the reference set~\cite{villanueva2026cleaning}, not a defect inside the
 test image that becomes part of its own reference.

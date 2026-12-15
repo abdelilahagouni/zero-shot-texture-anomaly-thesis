@@ -1,10 +1,27 @@
 \section{Conclusion}
 \label{sec:conclusion}
-% Course PDF: take-home message and future work. One paragraph, no new numbers
-% that are not already in the Results.
-%  - Take-home: mean self-similarity loses accuracy as defects grow; a few
-%    clean references help; a robust single-image reference (FCA) is not
-%    steeper; contamination of the image's own reference explains about half.
-%  - Future work: a second texture dataset, a second backbone, a deployable
-%    fix for contamination compared with FCA.
-\todo{Conclusion and future work.}
+% Draft for the authors to review and rewrite in their own words.
+% Course file: main contribution, comparison with the literature,
+% limitations and future work; no detailed results again.
+This study examined how the reference used by training-free texture anomaly
+detectors behaves as defects grow. Its main contributions are:
+\begin{itemize}
+  \item evidence that a single-image mean self-similarity score loses
+  localisation accuracy much faster with defect size than a memory bank of
+  four clean images on the same features;
+  \item evidence that this strong size dependence is not shared by every
+  single-image method, since a robust published method (FCA) is not steeper
+  than the memory bank;
+  \item an intervention showing that contamination of the image's own
+  reference by the defect explains a large part, but not all, of the size
+  dependence, while median and trimmed-mean references do not remove it.
+\end{itemize}
+The study does not improve on the best published detectors and does not aim
+to; its value lies in explaining when a single-image reference can be
+trusted. It is limited to five textures of one dataset and one backbone, and
+its strongest diagnostic needs the ground-truth mask. Future work should
+repeat the analysis on a second texture dataset and a second backbone, test
+the unexplained part of the size dependence, and develop a deployable,
+mask-free way to keep a large defect out of its own reference, compared
+directly with FCA. The same analysis by defect size can be applied to other
+inspection tasks where defects may cover a large share of the image.

@@ -1,16 +1,31 @@
-\section{Results}
+\section{Results and Discussion}
 \label{sec:results}
-% Course PDF: results = findings, WITHOUT interpretation (that goes in the
-% Discussion). Every table and figure must be mentioned in the text.
-% All numbers below are verified against the result files.
+% Draft for the authors to review and rewrite in their own words.
+% Course file: results in logical order, discussion after each result,
+% every table and figure cited and explained in the text.
 
 \subsection{Main comparison}
-% Key points: Route B beats Route A on every texture and metric (full image):
-% Pixel AP 32.1 -> 50.0 (+17.9), AU-PRO 86.6 -> 94.9, image AUROC 87.0 -> 99.8.
-% Border ignored: gain shrinks (+7.5 Pixel AP). FCA is ahead of Route B on all
-% segmentation metrics. Aota-style image AUROC 39.0 -> 99.3 once the border is
-% ignored (border artefact).
-\todo{Describe Table~\ref{tab:main} and Fig.~\ref{fig:pixelap}.}
+The FCA run reproduces the published per-texture PRO and pixel AUROC within
+0.01 points on all five textures, so the official code behaves as published
+in our setting. Table~\ref{tab:main} gives the five-texture averages. On the
+full image, \RB\ is ahead of \RA\ on all four metrics: Pixel AP rises from
+32.1\% to 50.0\% (+17.9 points), AU-PRO from 86.6\% to 94.9\% and image AUROC
+from 87.0\% to 99.8\%. \RB\ has the higher Pixel AP on each of the five
+textures (Fig.~\ref{fig:pixelap}). When a 10\% border is ignored, \RA\
+improves more than \RB, and the Pixel AP gain falls to +7.5 points. FCA is
+ahead of \RB\ on the three segmentation metrics under both protocols (Pixel
+AP 70.4\% against 50.0\% on the full image), while \RB\ has the higher image
+AUROC (99.8\% against 97.1\% on the full image, 99.9\% against 99.5\% with
+the border ignored). The Aota-style variant reaches an image AUROC of 39.0\%
+on the full image and 99.3\% with the border ignored.
+
+Four clean reference images are therefore worth a large gain over the
+simple mean reference on the same features, but they do not reach the
+segmentation quality of a robust single-image method. The border protocol
+changes the picture as much as the method does: the Aota-style variant goes
+from near chance to near perfect at the image level once the border is
+ignored, so border artefacts, not the reference, dominate its full-image
+score.
 
 \begin{table}[t]
 \centering
@@ -43,113 +58,17 @@ three seeds; bars show the standard deviation.}
 \label{fig:pixelap}
 \end{figure}
 
-\subsection{Size dependence}
-% Key points: slopes on log area: A -3.89, Aota-style -1.88, B -1.17,
-% FCA -0.80 (full image). A - B = -2.72 [-3.49, -1.93]; FCA - B = +0.37
-% [-0.19, +1.08], so FCA is not steeper than B. Per texture, Spearman between
-% B's advantage and area is +0.49 to +0.70. Ceiling check: the log ratio of
-% A's to B's error rises with area (+0.16 [+0.03, +0.29]).
-\todo{Describe Table~\ref{tab:slopes} and Fig.~\ref{fig:size}.}
-
-\begin{table}[t]
-\centering
-\caption{Slope of per-image pixel AUROC on log defect area (points), with
-95\% intervals. \RB: seed 42. Full image $n=382$; border ignored $n=380$.}
-\label{tab:slopes}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcc}
-\toprule
-Method & Full image & Border ignored \\
-\midrule
-\RA & $-3.89$ [$-5.48$, $-2.53$] & $-2.53$ [$-3.98$, $-1.52$] \\
-Aota-style \cite{aota2023zeroshot} & $-1.88$ [$-3.02$, $-0.85$] & $-0.93$ [$-1.69$, $-0.37$] \\
-\RB & $-1.17$ [$-2.14$, $-0.48$] & $-1.06$ [$-1.81$, $-0.56$] \\
-FCA \cite{ardelean2024highfidelity} & $-0.80$ [$-1.32$, $-0.34$] & $-0.34$ [$-0.78$, $+0.01$] \\
-\midrule
-A $-$ B & $-2.72$ [$-3.49$, $-1.93$] & $-1.47$ [$-2.30$, $-0.85$] \\
-FCA $-$ B & $+0.37$ [$-0.19$, $+1.08$] & $+0.72$ [$+0.27$, $+1.25$] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig2_size_slopes_real.png}
-\caption{Slope of per-image pixel AUROC on log defect area on real defects,
-with 95\% bootstrap intervals (filled: full image; open: 10\% border
-ignored). \RB: seed 42.}
-\label{fig:size}
-\end{figure}
-
-\subsection{Does contamination explain it?}
-% Key points: A-clean - A = +1.96 [+1.28, +2.66] on real defects (about half
-% of A's -3.89), +5.68 on synthetic (about two thirds of -8.56). A-median
-% +0.19 (interval includes 0), A-trim +0.10. On real defects A-clean is still
-% steeper than B (-0.75 [-1.14, -0.36]). Contamination index rises with area
-% (pooled Spearman 0.96). At 25% -> 50% coverage: A -26.1 [-26.8, -25.4],
-% A-clean -0.2 [-0.6, +0.2], in all four defect types (hue shift A-clean -1.3,
-% inside the pre-set 2-point tolerance).
-\todo{Describe Table~\ref{tab:contam}, Fig.~\ref{fig:realsyn} and Fig.~\ref{fig:coverage}.}
-
-\begin{table}[t]
-\centering
-\caption{Effect of the reference on the size slope (points per unit of log
-area; differences with 95\% intervals). $^\dagger$Uses the ground-truth mask.
-\RB: ten seeds (real), five (synthetic).}
-\label{tab:contam}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcc}
-\toprule
-Quantity & Real defects & Synthetic \\
-\midrule
-Slope of A & $-3.89$ & $-8.56$ \\
-Slope of \Aclean$^\dagger$ & $-1.93$ & $-2.88$ \\
-Slope of B & $-1.18$ & $-4.23$ \\
-\midrule
-\Aclean\ $-$ A & $+1.96$ [$+1.28$, $+2.66$] & $+5.68$ [$+5.57$, $+5.79$] \\
-A-median $-$ A & $+0.19$ [$-0.05$, $+0.46$] & $+0.94$ [$+0.85$, $+1.03$] \\
-A-trim $-$ A & $+0.10$ [$+0.03$, $+0.17$] & $+0.24$ [$+0.21$, $+0.28$] \\
-\Aclean\ $-$ B & $-0.75$ [$-1.14$, $-0.36$] & $+1.35$ [$+1.25$, $+1.44$] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig3_slopes_real_vs_synthetic.png}
-\caption{Slopes of per-image pixel AUROC on log area with 95\% intervals,
-real and synthetic defects. $^\dagger$\Aclean\ uses the ground-truth mask
-(diagnostic only).}
-\label{fig:realsyn}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig4_coverage_25_50.png}
-\caption{Per-image pixel AUROC at 25\% and 50\% defect coverage in the
-synthetic sweep, pooled and by defect type. $^\dagger$Diagnostic only.}
-\label{fig:coverage}
-\end{figure}
-
-\subsection{Negative results}
-% Key points:
-%  - Feature drift rises with size, but its association with AUROC at a fixed
-%    size has the wrong sign (positive): not a mechanism.
-%  - Routing: always-B 48.9% Pixel AP, calibrated router 26.2%, raw 16.2%;
-%    best per-image choice adds at most 0.25 AUROC points in any texture.
-%  - Image-level mean score: AUROC 98.0 vs 87.0, but the pre-set test holds in
-%    2 textures (leather, tile), not the 4 required: not claimed.
-%  - Small defects: A beats B only on leather (paired Wilcoxon, Holm
-%    p = 0.004, median gain 0.18 AUROC points).
-\todo{The four negative results.}
-
 \subsection{Comparison with published methods}
-% Key points: indicative only, protocols differ. Route B matches AnomalyDINO
-% on AU-PRO (94.9 vs 94.9), is close to Aota, below FCA and SubspaceAD.
-% Not a state-of-the-art method.
-\todo{Describe Table~\ref{tab:published}.}
+Table~\ref{tab:published} lists published five-texture averages next to
+ours. The protocols differ (image size, crop, smoothing and seeds), so the
+comparison is indicative only. The AU-PRO of \RB\ equals the 94.9\% computed
+from the per-texture results of AnomalyDINO with four
+references~\cite{damm2025anomalydino}, its image AUROC is in the range of the
+other methods, and its pixel AUROC and PRO are below those of
+FCA~\cite{ardelean2024highfidelity} and
+SubspaceAD~\cite{lendering2026subspacead}. \RA\ is below every published
+method. Neither route is proposed as a new state of the art; they serve as
+controlled references for the analysis that follows.
 
 \begin{table}[t]
 \centering
@@ -175,15 +94,160 @@ SubspaceAD \cite{lendering2026subspacead} & 4-shot & 99.9 & 98.4 & 97.2 \\
 \end{tabular}
 \end{table}
 
-\subsection{Feature-layer sweep}
-% Key points: blocks 6, 8, 10, 12 and the mean of 7-9; 23 of 30 Route A
-% variants gain at least 3 AU-PRO points; Route B improves too, so the
-% same-layer AU-PRO gap falls from 8.3 to 3.1-6.9 (full) and 2.2-3.3
-% (border ignored). Slope difference -1.1 to -1.7 at intermediate layers,
-% all intervals exclude 0 on the full image; with the border ignored the
-% mean of 7-9 just includes 0 (+0.05). Block 10: Route A image AUROC 34.7
-% full vs 97.2 border ignored (border artefact). No layer chosen on the test set.
-\todo{Describe Table~\ref{tab:layergap} and Table~\ref{tab:layerslope}.}
+\subsection{Size dependence}
+Table~\ref{tab:slopes} gives the slope of per-image pixel AUROC on log
+defect area. On the full image, \RA\ loses 3.89 points per unit of log area,
+the Aota-style variant 1.88, \RB\ 1.17 and FCA 0.80. The difference between
+\RA\ and \RB\ is $-2.72$ [$-3.49$, $-1.93$]: the advantage of \RB\ grows with
+defect size. The difference between FCA and \RB\ is $+0.37$ [$-0.19$,
+$+1.08$], and between the Aota-style variant and \RB\ $-0.71$ [$-1.74$,
+$+0.29$]; both intervals include zero. With the border ignored all slopes
+are flatter; \RA\ remains steeper than \RB\ ($-1.47$ [$-2.30$, $-0.85$]), and
+FCA is flatter than \RB\ ($+0.72$ [$+0.27$, $+1.25$]). Within each texture,
+the advantage of \RB\ (mean of ten seeds) is positively correlated with log
+area (Spearman $\rho$ from $+0.49$ to $+0.70$, all intervals above zero). The
+effect is not only a ceiling effect near an AUROC of 100: the log ratio of
+the two methods' errors also rises with area ($+0.16$ [$+0.03$, $+0.29$]).
+
+The strong size dependence is therefore not shared by every single-image
+method. FCA differs from \RA\ in two ways at once: it compares local
+statistics against a median reference, and it uses other features
+(WideResNet-50~\cite{zagoruyko2016wide}), so our design cannot say which of
+the two makes it flatter. The Aota-style variant, which scores each patch
+against its nearest patches in the same image, lies between \RA\ and \RB.
+Cao et al.~\cite{cao2026multilevel} report a related area effect at the
+image level, where trained detectors give higher scores to larger anomalies;
+our result concerns localisation by training-free methods, where a larger
+defect makes the single-image mean reference less reliable.
+
+\begin{table}[t]
+\centering
+\caption{Slope of per-image pixel AUROC on log defect area (points), with
+95\% intervals. \RB: seed 42. Full image $n=382$; border ignored $n=380$.}
+\label{tab:slopes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Method & Full image & Border ignored \\
+\midrule
+\RA & $-3.89$ [$-5.48$, $-2.53$] & $-2.53$ [$-3.98$, $-1.52$] \\
+Aota-style \cite{aota2023zeroshot} & $-1.88$ [$-3.02$, $-0.85$] & $-0.93$ [$-1.69$, $-0.37$] \\
+\RB & $-1.17$ [$-2.14$, $-0.48$] & $-1.06$ [$-1.81$, $-0.56$] \\
+FCA \cite{ardelean2024highfidelity} & $-0.80$ [$-1.32$, $-0.34$] & $-0.34$ [$-0.78$, $+0.01$] \\
+\midrule
+A $-$ B & $-2.72$ [$-3.49$, $-1.93$] & $-1.47$ [$-2.30$, $-0.85$] \\
+FCA $-$ B & $+0.37$ [$-0.19$, $+1.08$] & $+0.72$ [$+0.27$, $+1.25$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Does contamination explain the size dependence?}
+Table~\ref{tab:contam} and Fig.~\ref{fig:realsyn} show how the reference
+changes the size slope. On real defects, removing the defect's own patches
+from the mean of \RA\ (\Aclean) flattens the slope from $-3.89$ to $-1.93$, a
+change of $+1.96$ [$+1.28$, $+2.66$], about half of the slope. A-median
+($+0.19$, interval includes zero) and A-trim ($+0.10$) change it little.
+\Aclean\ remains steeper than \RB\ ($-0.75$ [$-1.14$, $-0.36$]), so the
+pre-set criterion for a full explanation is not met. The contamination index
+rises with defect area (pooled Spearman $\rho=0.96$). On synthetic defects,
+the slope of \RA\ is $-8.56$, and \Aclean\ recovers $+5.68$ [$+5.57$,
+$+5.79$], about two thirds; here \Aclean\ is flatter than \RB\ ($+1.35$
+[$+1.25$, $+1.44$]), and \RB\ also loses accuracy as the synthetic defects
+grow (slope $-4.23$). When the synthetic coverage rises from 25\% to 50\%
+(Fig.~\ref{fig:coverage}), the per-image pixel AUROC of \RA\ falls by 26.1
+points [$-26.8$, $-25.4$], while that of \Aclean\ changes by $-0.2$ [$-0.6$,
+$+0.2$]. The pattern holds for all four defect types; the largest change for
+\Aclean\ is $-1.3$ points (hue shift), inside the pre-set tolerance of 2
+points. In the first synthetic sweep, which had 32\% but no 25\% coverage,
+the same test held against 32\% but not against 0.25\%.
+
+These results support contamination as a cause. The reference of \RA\ is
+the mean similarity of a patch to every patch of its own image; as a defect
+grows, its patches form a larger share of that reference, a defect patch
+becomes similar to much of its own reference, and its score falls. Removing
+the defect restores much of the lost slope, the contamination index tracks
+area almost monotonically, and at 50\% coverage the mean reference collapses
+while \Aclean\ does not. Two published single-image methods report the same
+failure in their own terms: FCA notes failures when an anomaly covers most
+of the image~\cite{ardelean2024highfidelity}, and NLPA-AD notes that normal
+labels propagate into large anomalies, while removing large anomalous areas
+makes its reference purer~\cite{zhang2025nlpa}. A global median of the
+similarities (A-median) recovered almost nothing, which suggests that a
+robust statistic alone is not enough and that the locality of FCA may matter.
+
+Contamination does not explain everything. On real defects about half of
+the slope of \RA\ remains, and \Aclean\ is still steeper than \RB. Part of the
+remainder is likely common to both routes: \RB\ also loses accuracy as
+synthetic defects grow, so larger defects appear harder to localise for other
+reasons, for example longer boundaries, where the smoothed map and the mask
+disagree. On real defects, size is also tied to defect type and contrast,
+which the fixed effects can only partly separate. We did not test these
+explanations.
+
+\begin{table}[t]
+\centering
+\caption{Change in the size slope when the reference of \RA\ is changed
+(difference of slopes, points of per-image pixel AUROC per unit of log
+area, with 95\% intervals; the slopes themselves are in Fig.~\ref{fig:realsyn}).
+$^\dagger$Uses the ground-truth mask. \RB: ten seeds (real), five
+(synthetic).}
+\label{tab:contam}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Real defects & Synthetic \\
+\midrule
+\Aclean$^\dagger$ $-$ A & $+1.96$ [$+1.28$, $+2.66$] & $+5.68$ [$+5.57$, $+5.79$] \\
+A-median $-$ A & $+0.19$ [$-0.05$, $+0.46$] & $+0.94$ [$+0.85$, $+1.03$] \\
+A-trim $-$ A & $+0.10$ [$+0.03$, $+0.17$] & $+0.24$ [$+0.21$, $+0.28$] \\
+\Aclean\ $-$ B & $-0.75$ [$-1.14$, $-0.36$] & $+1.35$ [$+1.25$, $+1.44$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_slopes_real_vs_synthetic.png}
+\caption{Slope of per-image pixel AUROC on log defect area for each
+reference, with 95\% intervals: real defects ($n=382$) and synthetic defects
+(133 base images, ten sizes). More negative means accuracy falls faster as
+defects grow. $^\dagger$\Aclean\ uses the ground-truth mask (diagnostic
+only).}
+\label{fig:realsyn}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_coverage_25_50.png}
+\caption{Mean per-image pixel AUROC at 25\% (solid) and 50\% (hatched)
+synthetic defect coverage, pooled and by defect type; 532 images per bar.
+Dotted line: chance (50\%). $^\dagger$\Aclean\ uses the ground-truth mask
+(diagnostic only).}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Effect of the feature layer}
+Tables~\ref{tab:layergap} and~\ref{tab:layerslope} repeat the comparison at
+intermediate DINOv2 blocks. Intermediate layers raise \RA: 23 of 30 \RA\
+configurations (layer, scoring and pooling) gain at least 3 AU-PRO points
+over the last-block baseline on both protocols. \RB\ improves as well, so the
+same-layer AU-PRO gap falls from 8.3 points at the last block to 3.1--6.9
+points on the full image and 2.2--3.3 points with the border ignored. The
+slope difference A$-$B shrinks to between $-1.12$ and $-1.68$ at intermediate
+layers; on the full image every interval excludes zero, and with the border
+ignored only the mean of blocks 7--9 includes it (upper limit $+0.05$). At
+block 10, the image AUROC of \RA\ is 34.7\% on the full image and 97.2\% with
+the border ignored. No layer was selected on the test set; the main results
+use the last block, fixed before the sweep.
+
+Part of the size dependence of \RA\ at the last block therefore comes from
+the features: intermediate layers roughly halve the slope difference.
+A significant size dependence nevertheless remains at every layer on the
+full image, so the choice of layer reduces the problem without removing it.
+The jump in image AUROC at block 10 confirms that border artefacts can
+dominate a zero-shot comparison.
 
 \begin{table}[t]
 \centering
@@ -232,3 +296,50 @@ Layer & AU-PRO F / C & A $-$ B, full & A $-$ B, border ignored \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Negative results}
+Four further ideas were tested against pre-set criteria and did not hold.
+\begin{enumerate}
+  \item \textbf{Feature drift.} The shift of normal patches' features rises
+  with defect size, but at a fixed size it is positively associated with
+  per-image AUROC, the opposite of our hypothesis. We do not treat it as a
+  mechanism.
+  \item \textbf{Routing.} Choosing, for each defective image, the route with
+  the higher per-image AUROC selects \RA\ for 83 of 382 images, yet the
+  routed maps reach a five-texture Pixel AP of only 20.3\%, against 50.0\%
+  for \RB\ alone: the two routes' scores lie on different scales, and mixing
+  them breaks the pixel ranking across images.
+  \item \textbf{Image-level score.} The mean of the \RA\ map gives a higher
+  image AUROC than its maximum (98.0\% against 87.0\%), but the pre-set test
+  (non-overlapping intervals on small defects in at least four textures)
+  held in two textures (leather and tile). We do not claim it.
+  \item \textbf{Small defects.} \RA\ beats \RB\ on small defects only on
+  leather (paired Wilcoxon test, Holm-corrected $p=0.004$, median difference
+  0.18 points), not in the two textures required.
+\end{enumerate}
+We report them because they bound the main result: the simple mean
+reference has no hidden advantage that routing or a different image score
+could exploit.
+
+\subsection{Practical implications}
+For textures where large defects are expected, a simple mean
+self-similarity score is not a safe choice. A handful of clean reference
+images removes most of the size dependence at little cost, and a robust
+local single-image method such as FCA is an alternative when no reference
+images are available. Results should be reported by defect size and under a
+border-ignoring protocol as well as on average, because averages hide the
+weakness reported here.
+
+\subsection{Limitations}
+(i) We study five textures from one dataset and one backbone; the five
+layer settings were not selected on the test set, but other backbones may
+behave differently. (ii) The main table uses three seeds for \RB; the bars
+in Fig.~\ref{fig:pixelap} show the population standard deviation, which is
+about 18\% smaller than the sample standard deviation for three seeds.
+(iii) \RB\ is our implementation of the AnomalyDINO idea, not the original
+method. (iv) Published numbers in Table~\ref{tab:published} come from other
+protocols. (v) Synthetic defects are not real defects, and \Aclean\ uses the
+ground-truth mask, so it is a diagnostic and not a deployable method.
+(vi) Border artefacts change absolute scores, which is why we report two
+protocols. (vii) Fixed effects for texture and defect type cannot fully
+separate size from defect type on real defects.

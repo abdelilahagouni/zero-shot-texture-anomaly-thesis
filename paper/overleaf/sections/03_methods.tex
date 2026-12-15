@@ -22,12 +22,13 @@ reimplementation in the same repository, each with its own features. (c)~All ano
 protocols, per-image accuracy is regressed on log defect area, and
 interventions on Route~A's reference test the cause. The thumbnails show a
 carpet test image, its ground-truth mask and its Route~A map; the reference
-tiles are illustrative.}
+tiles are illustrative. Images from MVTec AD~\cite{bergmann2019mvtec,bergmann2021mvtec}
+(CC BY-NC-SA 4.0).}
 \label{fig:pipeline}
 \end{figure*}
 
 \subsection{Dataset and evaluation protocol}
-We use the five texture categories of MVTec AD~\cite{bergmann2021mvtec}:
+We use the five texture categories of MVTec AD~\cite{bergmann2019mvtec,bergmann2021mvtec}:
 carpet, grid, leather, tile and wood, with 117, 78, 124, 117 and 79 test
 images (515 in total: 133 defect-free and 382 defective). Thirty training
 images per category are loaded from the official training split; they serve
@@ -52,7 +53,10 @@ L2-normalised. Each
 patch score map is upsampled bilinearly to $518\times518$ and smoothed with a
 $15\times15$ Gaussian filter (OpenCV, with $\sigma$ derived from the kernel
 size, about 2.6 pixels). The main results use the final block; a sweep over
-blocks 6, 8, 10, 12 and the mean of blocks 7--9 tests this choice.
+blocks 6, 8, 10, 12 and the mean of blocks 7--9 tests this choice. In the
+sweep, \RA\ is also run with two nearest-neighbour scorings (one minus the
+mean of the 25\% or 75\% largest similarities) and with $3\times3$ average
+pooling of the tokens.
 
 \subsection{Route A: single-image mean similarity}
 Route~A compares each patch $\mathbf{x}_i$ with all patches of the same
@@ -86,9 +90,8 @@ image-level score, so we do not call it AnomalyDINO.
 \subsection{Published single-image references}
 To test whether any size dependence is specific to Route~A, we run the
 official FCA code~\cite{ardelean2024highfidelity} (commit \texttt{afe8326},
-MIT licence) at full resolution. Before computing any new result we checked
-the reproduction: the published per-texture PRO and pixel AUROC are matched
-within 0.01 points on all five textures. The repository pins Python 3.9 and
+MIT licence) at full resolution. Before computing any new result, we checked that our run reproduces the
+published per-texture PRO and pixel AUROC. The repository pins Python 3.9 and
 PyTorch 2.1.2; we ran it with Python 3.13 and PyTorch 2.6.0, with two small
 wrapper fixes for file input and output and no change to the method. We also run the repository's
 reimplementation of Aota et~al.~\cite{aota2023zeroshot} at $320\times320$
@@ -147,10 +150,9 @@ fail, while A-clean should not.
 For each analysis we fixed the success criterion before running it, and we
 report every outcome, including negative ones. Two deviations are disclosed:
 the 25\% coverage was added in a second run, because the first sweep
-contained 32\% but not 25\% (in that first sweep the test held against 32\%
-but not against 0.25\%, and we report both); and the drift criterion did not
-specify the expected sign of its coefficient: drift met it, but with the
-opposite sign to our hypothesis, so we do not treat drift as a mechanism. All experiments ran on a laptop with an
+contained 32\% but not 25\%, and we report the test against both
+available sizes; and the drift criterion did not specify the expected sign of
+its coefficient. All experiments ran on a laptop with an
 NVIDIA RTX 3050 GPU (4~GB), Python 3.13, PyTorch 2.6.0 and CUDA 12.4. Code,
 configuration and results are kept in a git repository (release tag
 \texttt{v1.0-results}).

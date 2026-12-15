@@ -45,15 +45,13 @@
 
 % ---------------------------------------------------------------------
 % TITLE -- agree the final title with Dr. Yousfi.
-% Current title (thesis version):
-\title{When Is Self-Similarity Enough? Defect Size and Reference
-Contamination in Zero-Shot Texture Anomaly Detection}
-% Option recommended for the paper (states the result, keyword-rich):
-% \title{Large Defects Contaminate Their Own Reference: Limits of Mean
-% Self-Similarity in Zero-Shot Texture Anomaly Detection}
-% Option keeping the question:
-% \title{When Is Mean Self-Similarity Enough? Defect Size and Reference
-% Contamination in Zero-Shot Texture Anomaly Detection}
+% Course file "How to Write a Manuscript": no question titles, no hype words,
+% about 10-15 words, the main finding in a specific phrase.
+\title{Defect Size and Reference Contamination Limit Mean Self-Similarity in
+Zero-Shot Texture Anomaly Detection}
+% Earlier title (a question, which the course file advises against):
+% When Is Self-Similarity Enough? Defect Size and Reference Contamination in
+% Zero-Shot Texture Anomaly Detection
 % ---------------------------------------------------------------------
 
 \author{
@@ -66,16 +64,17 @@ Corresponding author: abdelilah.agouni@gmail.com}
 \maketitle
 
 
-% PART 1 (requested by Dr. Yousfi): Introduction, Literature Review, Methodology.
-% Remove the % in front of a line to add that part to the PDF later.
-% \input{sections/00_abstract}     % write last
+% FULL PAPER (structure of the course file "How to Write a Manuscript").
+% To print only Part 1 again, put % in front of the abstract, results,
+% conclusion and declarations lines.
+\input{sections/00_abstract}
 \input{sections/01_introduction}
 \input{sections/02_related_work}   % Literature Review
 \input{sections/03_methods}        % Methodology
-% \input{sections/04_results}      % tables and figures are ready inside
-% \input{sections/05_discussion}
-% \input{sections/06_conclusion}
-% \input{sections/07_declarations}
+\input{sections/04_results}
+% Discussion is now inside 04_results (Results and Discussion), as the course file asks.
+\input{sections/06_conclusion}
+\input{sections/07_declarations}
 
 \printbibliography
 
@@ -96,6 +95,7 @@ Corresponding author: abdelilah.agouni@gmail.com}
 %   lehr2024limitations        Defect-size limits of AD (SPIE ICMV 2023)
 %   villanueva2026cleaning     Contaminated reference sets (Electronics 2026)
 %   oquab2024dinov2            DINOv2 (TMLR 2024)
+%   cao2026multilevel          Area bias of anomaly scores (CVPRW 2026)
 % Also in refs.bib, not cited yet: luo2025inp, bergmann2019mvtec,
 %   jeong2023winclip, zagoruyko2016wide.
 % =====================================================================
