@@ -11,8 +11,9 @@ baseline and a memory bank built from four defect-free images are compared
 on the same frozen DINOv2 features, together with the official code of
 feature correspondence analysis (FCA), using one metric code. The memory
 bank raises pixel-level average precision from 32.1\% to 50.0\%, and its
-advantage grows with defect size: per-image localisation accuracy falls 2.72
-points faster per unit of log defect area for the mean baseline, whereas FCA
+advantage grows with defect size: per-image pixel AUROC (area under the receiver operating characteristic
+curve) falls 2.72 points faster per unit of log defect area for the mean
+baseline, whereas FCA
 is not steeper than the memory bank. Removing the defect from the image's
 own reference recovers about half of this size dependence on real defects
 and about two thirds on synthetic defects, while median and trimmed-mean

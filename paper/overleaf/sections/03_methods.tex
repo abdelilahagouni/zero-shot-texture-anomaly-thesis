@@ -3,9 +3,9 @@
 % Draft for the authors to review and rewrite in their own words.
 % All settings below match the committed code (tag v1.0-results).
 
-Fig.~\ref{fig:pipeline} summarises the approach. Every test image is passed
-through the same frozen feature extractor; the methods differ only in the
-reference against which each patch is compared. We then evaluate the
+Fig.~\ref{fig:pipeline} summarises the approach. Route~A and Route~B pass every test image through the same frozen feature
+extractor and differ only in the reference against which each patch is
+compared; the published single-image methods run with their own features. We then evaluate the
 anomaly maps with one metric code, analyse how per-image accuracy depends on
 defect size, and test the cause with interventions on the reference.
 
@@ -81,8 +81,8 @@ nearest entry:
   \label{eq:routeB}
 \end{equation}
 Because the reference comes from other images, a defect in the test image
-cannot contaminate it. The main results use seeds 42, 123 and 2026. The size analysis
-uses seed 42, the interventions on real defects use the mean of ten seeds,
+cannot contaminate it. The main results use seeds 42, 123 and 2026. The size analysis uses seed 42 (with a robustness check on the mean of ten
+seeds), the interventions on real defects use the mean of ten seeds,
 and the synthetic experiments use five seeds. Route~B differs from AnomalyDINO in backbone
 size, resolution, smoothing, the absence of rotation augmentation and the
 image-level score, so we do not call it AnomalyDINO.

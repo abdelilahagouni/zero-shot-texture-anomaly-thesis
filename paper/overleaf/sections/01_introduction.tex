@@ -7,9 +7,8 @@ Textured products such as carpet, leather, wood and tile are judged by their
 appearance, so even a small defect can make them unsellable. Industry needs
 computers and software to do visual inspection and to check every product on
 the production line. Companies mostly produce good products, so if we wait to
-collect hundreds of images of defective products, it takes a long time. Also,
-inspection by human workers is slow, and they miss small defects when they
-become tired.
+collect hundreds of images of defective products, it takes a long time. Inspection by human workers is also slow and imperfect: in one study, trained
+inspectors of precision parts missed 15\% of defective items~\cite{see2015visual}.
 
 Defects are also varied, and labelling is very expensive, because the exact
 defect must be drawn pixel by pixel. Instead of learning what defects look
@@ -61,8 +60,8 @@ This study fills that gap with four research questions:
 We do not propose a new detector. We compare a mean-similarity single-image
 baseline (Route~A), our implementation of the memory-bank idea of
 AnomalyDINO~\cite{damm2025anomalydino} (Route~B) and the official FCA code on
-the five MVTec AD textures, with the same frozen DINOv2 features and the same
-metric code.
+the five MVTec AD textures; the two routes use the same frozen DINOv2
+features, and all three methods are scored with the same metric code.
 
 The main contributions of this work are as follows:
 \begin{enumerate}

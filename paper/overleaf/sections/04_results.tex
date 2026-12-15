@@ -22,9 +22,8 @@ on the full image and 99.3\% with the border ignored.
 Four clean reference images are therefore worth a large gain over the
 simple mean reference on the same features, but they do not reach the
 segmentation quality of a robust single-image method. The border protocol
-changes the picture as much as the method does: the Aota-style variant goes
-from near chance to near perfect at the image level once the border is
-ignored, so border artefacts, not the reference, dominate its full-image
+changes the picture as much as the method does: the Aota-style variant goes from below chance to near perfect at the image
+level once the border is ignored, so border artefacts, not the reference, dominate its full-image
 score.
 
 \begin{table}[t]
@@ -54,7 +53,8 @@ Aota-style \cite{aota2023zeroshot} & C & 66.5 & 95.9 & 98.2 & 99.3 \\
 \centering
 \includegraphics[width=\columnwidth]{fig1_pixel_ap_per_texture.png}
 \caption{Pixel AP per texture, \RA\ versus \RB\ (full image). \RB: mean of
-three seeds; bars show the standard deviation.}
+three seeds; error bars show the standard deviation over the three seeds
+(population form).}
 \label{fig:pixelap}
 \end{figure}
 
@@ -304,10 +304,11 @@ Four further ideas were tested against pre-set criteria and did not hold.
   with defect size, but at a fixed size it is positively associated with
   per-image AUROC, the opposite of our hypothesis. We do not treat it as a
   mechanism.
-  \item \textbf{Routing.} Choosing, for each defective image, the route with
-  the higher per-image AUROC selects \RA\ for 83 of 382 images, yet the
-  routed maps reach a five-texture Pixel AP of only 20.3\%, against 50.0\%
-  for \RB\ alone: the two routes' scores lie on different scales, and mixing
+  \item \textbf{Routing.} Even an oracle that uses the ground truth to choose,
+  for each defective image, the route with the higher per-image AUROC
+  selects \RA\ for only 83 of 382 images, and its routed maps reach a
+  five-texture Pixel AP of 20.3\%, against 50.7\% for \RB\ alone with the
+  same seed (42): the two routes' scores lie on different scales, and mixing
   them breaks the pixel ranking across images.
   \item \textbf{Image-level score.} The mean of the \RA\ map gives a higher
   image AUROC than its maximum (98.0\% against 87.0\%), but the pre-set test
@@ -342,4 +343,6 @@ protocols. (v) Synthetic defects are not real defects, and \Aclean\ uses the
 ground-truth mask, so it is a diagnostic and not a deployable method.
 (vi) Border artefacts change absolute scores, which is why we report two
 protocols. (vii) Fixed effects for texture and defect type cannot fully
-separate size from defect type on real defects.
+separate size from defect type on real defects. (viii) FCA differs from
+\RA\ in both its reference and its features, so its flatter slope cannot be
+attributed to either alone.
