@@ -1,26 +1,79 @@
 \section{Discussion}
 \label{sec:discussion}
-% Course PDF: discussion = meaning, comparison, limitations.
-% Points to interpret (in your words):
-%  1. Why the gap grows: the defect enters the mean reference of Route A.
-%     Evidence: A-clean, the contamination index, the 50% collapse.
-%  2. What is NOT explained: about half of the real-defect slope remains.
-%  3. The size dependence belongs to the simple mean reference, not to
-%     single-image methods in general (FCA is not steeper than Route B).
-%  4. Feature effect: intermediate layers raise both methods and roughly halve
-%     the slope, but a significant size dependence remains at every layer on
-%     the full image.
-%  5. Practical meaning: what an engineer should do with large defects.
-\todo{Interpretation of the findings.}
+% Draft for the authors to review and rewrite in their own words.
+
+\subsection{Why the gap grows with defect size}
+The reference of \RA\ is the mean similarity of a patch to every patch of
+its own image. When a defect is small, almost all of that reference is
+normal texture, and a defect patch stands out. As the defect grows, its
+patches form a larger share of the reference, so a defect patch becomes
+similar to much of its own reference and its score falls. Three results
+support this reading. Removing the defect from the reference (\Aclean)
+recovers about half of the size slope on real defects and about two thirds
+on synthetic ones; the contamination index rises almost monotonically with
+area; and at 50\% coverage the mean reference collapses while \Aclean\ does
+not. Two published single-image methods report the same failure in their
+own terms: FCA notes failures when an anomaly covers most of the
+image~\cite{ardelean2024highfidelity}, and NLPA-AD notes that normal labels
+propagate into large repetitive anomalies, while removing large anomalous
+areas makes its reference purer~\cite{zhang2025nlpa}. \RB\ takes its
+reference from other images, so a defect cannot enter it, and its slope is
+correspondingly flatter.
+
+\subsection{What contamination does not explain}
+On real defects, \Aclean\ is still steeper than \RB, so about half of the
+slope of \RA\ remains unexplained. Part of it is likely common to both
+routes: \RB\ also loses accuracy as synthetic defects grow, so larger defects
+appear harder to localise for reasons other than the reference, for example
+longer boundaries, where the smoothed map and the mask disagree. On real
+defects, size is also tied to defect type and contrast, which the
+texture--defect-type fixed effects can only partly separate. We did not test
+these explanations, and we do not claim them.
+
+\subsection{Single-image methods in general}
+The strong size dependence is not shared by every single-image method. The
+slope of FCA cannot be distinguished from that of \RB\ on the full image and
+is flatter with the border ignored. FCA differs from \RA\ in two ways at
+once: it compares local statistics against a median reference, and it uses
+other features (WideResNet-50). A global median of the similarities
+(A-median) recovered almost nothing, which suggests that a robust statistic
+alone is not enough and that FCA's locality may matter, but our design
+cannot separate the reference from the features. The Aota-style variant,
+which scores each patch against its nearest patches in the same image, lies
+between \RA\ and \RB, and its difference from \RB\ also includes zero.
+Cao et al.~\cite{cao2026multilevel} report the opposite trend at the image
+level, where trained detectors give higher scores to larger anomalies; our
+result concerns localisation by training-free methods, where a larger
+defect makes the single-image reference less reliable.
+
+\subsection{The role of the features}
+Intermediate DINOv2 layers raise both routes and roughly halve the slope
+difference, so part of the size dependence of \RA\ at the last block comes
+from the features. A significant size dependence nevertheless remains at
+every layer on the full image. The border protocol matters as much: at block
+10 the image AUROC of \RA\ moves from 34.7\% to 97.2\% when the border is
+ignored, which shows that border artefacts can dominate a zero-shot
+comparison.
+
+\subsection{Practical meaning}
+For textures where large defects are expected, a simple mean
+self-similarity score is not a safe choice. A handful of clean reference
+images removes most of the size dependence at little cost, and a robust
+local single-image method such as FCA is an alternative when no reference
+images are available. Results should be reported by defect size and under a
+border-ignoring protocol as well as on average, because averages hide the
+weakness reported here.
 
 \subsection*{Limitations}
-% (i) five textures, one dataset, one backbone (five layer settings, none
-%     chosen on the test set); (ii) three seeds in the main table (sample SD
-%     about 22% larger than the population SD shown); (iii) Route B is our
-%     implementation of the AnomalyDINO idea; (iv) published numbers use other
-%     protocols; (v) synthetic defects are not real defects and A-clean uses
-%     the mask; (vi) border artefacts change absolute scores; (vii) Route B's
-%     Pixel AP is below a published batched zero-shot result (67.3)
-%     \cite{legia2025consistent}; (viii) fixed effects cannot fully separate
-%     size from defect type.
-\todo{Limitations.}
+(i) We study five textures from one dataset and one backbone; the five
+layer settings were not selected on the test set, but other backbones may
+behave differently. (ii) The main table uses three seeds for \RB; the bars
+in Fig.~\ref{fig:pixelap} show the population standard deviation, which is
+about 18\% smaller than the sample standard deviation for three seeds.
+(iii) \RB\ is our implementation of the AnomalyDINO idea, not the original
+method. (iv) Published numbers in Table~\ref{tab:published} come from other
+protocols. (v) Synthetic defects are not real defects, and \Aclean\ uses the
+ground-truth mask, so it is a diagnostic and not a deployable method.
+(vi) Border artefacts change absolute scores, which is why we report two
+protocols. (vii) Fixed effects for texture and defect type cannot fully
+separate size from defect type on real defects.

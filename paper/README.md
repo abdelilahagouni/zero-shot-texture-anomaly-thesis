@@ -1,6 +1,6 @@
-# Paper: Part 1 (Introduction, Literature Review, Methodology)
+# Paper: full draft v1
 
-Status on 2026-11-23: Part 1 drafted for Dr. Bilal Yousfi. Every number checked
+Status on 2026-12-15: full draft v1 (`full/`), structured by the course files "How to Write a Manuscript" and "Ethics of Publication, Chapter 5". Part 1 (`part1/`) is the earlier version sent to Dr. Bilal Yousfi. Every number checked
 against the result files in `results/`, and every reference checked against the
 published paper.
 
@@ -13,7 +13,8 @@ published paper.
 
 | Folder | What it holds |
 | --- | --- |
-| `overleaf/` | The LaTeX project (IEEEtran, biblatex + biber). Upload as a zip with Overleaf, New Project, Upload Project. Only Part 1 is switched on in `main.tex`; results, discussion and conclusion are ready inside `sections/` |
+| `full/` | Full draft v1: PDF (IEEE two-column) and Word |
+| `overleaf/` | The LaTeX project (IEEEtran, biblatex + biber), all sections switched on. Upload as a zip with Overleaf, New Project, Upload Project |
 | `part1/` | Part 1 compiled: PDF, Word, and the authors' own Introduction with tracked corrections |
 | `figures/` | Fig. 1 (methodology overview): PDF (vector), PNG 300 and 600 dpi, SVG. Source: `overleaf/figures/method_overview.tex` |
 | `references/` | Verified references (`.bib`, `.ris`), the literature matrix and course checklist, the experiment results workbook |
@@ -84,3 +85,13 @@ New problem (size dependence of single-image vs memory-bank references on the sa
 - CRediT roles, Byan's and Dr. Yousfi's ORCID iDs, faculty name, funding statement.
 - Google Scholar search before keeping "to our knowledge" in the gap sentence.
 - Before making this repository public: decide on a licence, and remove the presenter-notes slides if wanted. MVTec AD thumbnails in `overleaf/figures/` are CC BY-NC-SA 4.0 (attribution, non-commercial).
+
+## Changes for full draft v1 (2026-12-15)
+
+- Results, Results-and-Discussion structure, Conclusion, Abstract and Declarations written; every number checked against `results/`.
+- Routing result replaced by the verified oracle-routing numbers (`results/experiments_suite_results.json`: Pixel AP 20.3 vs 50.0, Route A chosen for 83/382); the earlier 48.9 / 26.2 / 16.2 had no result file.
+- Course file "How to Write a Manuscript": title no longer a question; keywords not repeated from the title; no current-study results in the Introduction; outcomes moved from Methods to Results; discussion after each result; conclusion with contributions, limits and future work; no figure repeating a table (old size-slope figure removed, slope rows removed from the contamination table); coverage figure redrawn with hatching for greyscale print.
+- Course file "Ethics of Publication": originality statement, MVTec AD licence attribution in Fig. 1, authorship notes (COPE criteria, thesis-based papers), AI-use statement.
+- References added: MVTec AD (CVPR 2019), WinCLIP, Wide ResNets, Cao et al. (CVPRW 2026).
+- Figures redrawn for print: every chart at 600 dpi and exactly one IEEE column (3.5 in) wide, smallest text 7 pt, layout checked by code; methodology figure stays vector (PDF) in LaTeX and is 600 dpi in Word; equation images in Word at 600 dpi.
+- Audit of 2026-12-15: FCA no longer described as using DINOv2 (Introduction, Methodology); routing described as a ground-truth oracle and compared with Route B at the same seed (50.7%); "near chance" corrected to "below chance" (39.0%); human-inspection claim now cited (See, Human Factors 2015); research questions answered in the Conclusion; FCA feature confound added to Limitations; abstract names the metric of the 2.72 slope.

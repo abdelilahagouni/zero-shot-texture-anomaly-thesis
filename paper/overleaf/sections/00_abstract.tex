@@ -1,21 +1,29 @@
 \begin{abstract}
-% WRITE THIS LAST (course PDF, slide 81: "introduction and abstract last").
-% Limit: 250 words. One paragraph. No citations.
-% Structure, one or two sentences each:
-%   1. Context: zero-shot texture detectors compare a patch with the rest of
-%      the same image, so they assume most of the image is normal.
-%   2. Gap: nobody measured how this fails as defects grow.
-%   3. What you did: Route A vs Route B (4 clean photos) vs FCA, frozen DINOv2,
-%      five MVTec AD textures, 382 defective images.
-%   4. Results WITH numbers: Pixel AP 32.1 -> 50.0; slope difference -2.72
-%      [-3.49, -1.93]; FCA not steeper than Route B; A-clean recovers about
-%      half (real) and two thirds (synthetic) of the slope.
-%   5. Conclusion: the size dependence belongs to the simple mean reference.
-% Define every abbreviation the first time (AUROC, AP, AU-PRO, FCA).
-\todo{Write the abstract last (max 250 words).}
+% Draft for the authors to review and rewrite in their own words.
+% Course file: why, how, what, so what; 150-250 words; no references.
+Zero-shot texture anomaly detectors that compare each patch with the rest of
+the same image assume that most of the image is normal. A large defect breaks
+this assumption, because it becomes part of its own reference, yet published
+results are reported as averages over all defects. This study measures how
+the reference behaves across defect sizes. On the five MVTec AD textures
+(515 test images, 382 defective), a single-image mean self-similarity
+baseline and a memory bank built from four defect-free images are compared
+on the same frozen DINOv2 features, together with the official code of
+feature correspondence analysis (FCA), using one metric code. The memory
+bank raises pixel-level average precision from 32.1\% to 50.0\%, and its
+advantage grows with defect size: per-image pixel AUROC (area under the receiver operating characteristic
+curve) falls 2.72 points faster per unit of log defect area for the mean
+baseline, whereas FCA
+is not steeper than the memory bank. Removing the defect from the image's
+own reference recovers about half of this size dependence on real defects
+and about two thirds on synthetic defects, while median and trimmed-mean
+references recover little. The size dependence remains at every DINOv2 layer
+tested on the full image. Reference contamination therefore explains a large part, but not
+all, of the weakness of mean self-similarity for large defects, and results
+in this field should be reported by defect size as well as on average.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Texture anomaly detection, zero-shot learning, few-shot learning, DINOv2,
-defect size, reference contamination, MVTec AD
+DINOv2, few-shot learning, memory bank, MVTec AD, industrial visual
+inspection, defect localization
 \end{IEEEkeywords}
